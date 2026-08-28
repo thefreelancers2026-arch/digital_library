@@ -4,7 +4,7 @@ A modern, dark-themed digital library catalog built with Next.js 16 (App Router)
 
 ## Live Demo
 
-> **https://library-platform.vercel.app**
+> **https://digitallibrary-iota.vercel.app**
 
 ---
 
