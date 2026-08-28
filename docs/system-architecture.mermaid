@@ -1,0 +1,24 @@
+flowchart LR
+    subgraph Client["Client Tier (Next.js / React)"]
+        A[Catalog Page\nFilters + Search + Sort]
+        B[Book Detail Page]
+    end
+
+    subgraph API["API Layer (Next.js Route Handlers)"]
+        C[/api/books/]
+        D[/api/filters/]
+        E[/api/books/:id/]
+    end
+
+    subgraph Data["Data Layer"]
+        F[(Mock JSON\n→ Postgres later)]
+        G[Edge Cache\nVercel CDN]
+    end
+
+    A -- "URL query params" --> C
+    A --> D
+    B --> E
+    C --> G
+    C --> F
+    D --> F
+    E --> F
